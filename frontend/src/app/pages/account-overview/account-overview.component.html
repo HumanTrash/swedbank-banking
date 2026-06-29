@@ -1,0 +1,117 @@
+<a class="back" routerLink="/accounts">&larr; All accounts</a>
+
+<ng-container *ngIf="account$ | async as account">
+  <section class="overview-head card">
+    <div>
+      <span class="currency-badge">{{ account.currency }}</span>
+      <span class="muted account-id">Account #{{ account.id }}</span>
+    </div>
+    <div class="big-balance">
+      {{ account.balance | currency: account.currency : 'code' : '1.2-2' }}
+    </div>
+  </section>
+
+  <section class="card chart-card">
+    <h2>Balance over time</h2>
+    <div class="chart-wrap">
+      <canvas
+        baseChart
+        type="line"
+        [data]="(lineChartData$ | async)!"
+        [options]="lineChartOptions"
+      ></canvas>
+    </div>
+    <p class="muted chart-note">
+      Reflects the {{ (transactions$ | async)?.length || 0 }} most recent loaded transactions
+      (oldest to newest).
+    </p>
+  </section>
+
+  <section class="actions card">
+    <h2>Operations</h2>
+    <div class="action-grid">
+      <div class="action-block">
+        <h3>Deposit / Debit</h3>
+        <input type="number" placeholder="Amount" [(ngModel)]="amount" min="0" step="0.01" />
+        <input type="text" placeholder="Description (optional)" [(ngModel)]="description" />
+        <div class="action-buttons">
+          <button class="btn btn-primary" (click)="deposit()">Deposit</button>
+          <button class="btn" (click)="debit()">Debit</button>
+        </div>
+      </div>
+
+      <div class="action-block">
+        <h3>Currency exchange</h3>
+        <ng-container *ngIf="(exchangeTargets$ | async) as targets">
+          <input
+            type="number"
+            placeholder="Amount in {{ account.currency }}"
+            [(ngModel)]="exchangeAmount"
+            min="0"
+            step="0.01"
+          />
+          <select [(ngModel)]="exchangeTargetAccountId" [disabled]="targets.length === 0">
+            <option [ngValue]="null" disabled>Destination account...</option>
+            <option *ngFor="let t of targets" [ngValue]="t.id">
+              {{ t.currency }} account #{{ t.id }}
+            </option>
+          </select>
+          <div class="action-buttons">
+            <button
+              class="btn btn-primary"
+              [disabled]="targets.length === 0"
+              (click)="exchange()"
+            >
+              Exchange
+            </button>
+          </div>
+          <p class="muted exchange-hint" *ngIf="targets.length === 0">
+            Open an account in another currency to exchange into it.
+          </p>
+        </ng-container>
+      </div>
+    </div>
+    <p class="op-error" *ngIf="operationError$ | async as opError">{{ opError }}</p>
+    <p class="muted" *ngIf="operationPending$ | async">Processing...</p>
+  </section>
+
+  <section class="card history-card">
+    <div class="history-head">
+      <h2>Transaction history</h2>
+      <span class="muted">{{ total$ | async }} total</span>
+    </div>
+
+    <ul class="tx-list">
+      <li
+        class="tx-row"
+        *ngFor="let tx of (transactions$ | async)"
+        (click)="openTransaction(tx.id)"
+      >
+        <div class="tx-main">
+          <span class="pill tx-type" [attr.data-type]="tx.type">{{ tx.type }}</span>
+          <span class="tx-desc">{{ tx.description || '-' }}</span>
+        </div>
+        <div class="tx-right">
+          <span
+            class="tx-amount"
+            [class.amount-positive]="tx.type === 'DEPOSIT' || tx.type === 'EXCHANGE_IN'"
+            [class.amount-negative]="tx.type === 'DEBIT' || tx.type === 'EXCHANGE_OUT'"
+          >
+            {{ tx.type === 'DEPOSIT' || tx.type === 'EXCHANGE_IN' ? '+' : '-'
+            }}{{ tx.amount | currency: tx.currency : 'code' : '1.2-2' }}
+          </span>
+          <span class="tx-meta muted">
+            {{ tx.occurredAt | date: 'medium' }} · bal
+            {{ tx.balanceAfter | currency: tx.currency : 'code' : '1.2-2' }}
+          </span>
+        </div>
+      </li>
+    </ul>
+
+    <div #sentinel class="sentinel"></div>
+    <div class="loading-more muted" *ngIf="loading$ | async">Loading more...</div>
+    <div class="list-end muted" *ngIf="!(canLoadMore$ | async) && !(loading$ | async)">
+      End of history
+    </div>
+  </section>
+</ng-container>

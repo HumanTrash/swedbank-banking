@@ -1,0 +1,55 @@
+<section class="hero">
+  <div class="hero-mark">S</div>
+  <h1>Welcome to Swedbank Demo Bank</h1>
+  <p class="muted">Choose who you'd like to sign in as, or create a new user to get started.</p>
+</section>
+
+<div class="panels">
+  <section class="card panel">
+    <h2>Select an existing user</h2>
+    <ng-container *ngIf="(users$ | async) as users">
+      <div class="field" *ngIf="users.length > 0; else noUsers">
+        <label for="existingUser">User</label>
+        <select id="existingUser" [(ngModel)]="selectedUserId">
+          <option *ngFor="let user of users" [ngValue]="user.id">{{ user.name }}</option>
+        </select>
+      </div>
+      <button
+        class="btn btn-primary"
+        [disabled]="selectedUserId == null"
+        (click)="continueAsExisting()"
+      >
+        Continue
+      </button>
+      <ng-template #noUsers>
+        <p class="muted">No users yet. Create one to begin.</p>
+      </ng-template>
+    </ng-container>
+  </section>
+
+  <section class="card panel">
+    <h2>Create a new user</h2>
+    <div class="field">
+      <label for="firstName">First name</label>
+      <input id="firstName" type="text" [(ngModel)]="firstName" placeholder="e.g. Erik" />
+    </div>
+    <div class="field">
+      <label for="lastName">Surname</label>
+      <input id="lastName" type="text" [(ngModel)]="lastName" placeholder="e.g. Eriksson" />
+    </div>
+    <div class="field">
+      <label for="currency">First account currency</label>
+      <select id="currency" [(ngModel)]="currency">
+        <option *ngFor="let c of currencies" [ngValue]="c">{{ c }}</option>
+      </select>
+    </div>
+    <button
+      class="btn btn-primary"
+      [disabled]="!firstName.trim() || !lastName.trim() || (registering$ | async)"
+      (click)="createUser()"
+    >
+      {{ (registering$ | async) ? 'Creating...' : 'Create & continue' }}
+    </button>
+    <p class="op-error" *ngIf="registerError$ | async as err">{{ err }}</p>
+  </section>
+</div>

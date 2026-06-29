@@ -1,0 +1,112 @@
+.page-head h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.6rem;
+}
+
+.page-head p {
+  margin: 0 0 1.25rem;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  background: #fff5ef;
+  border: 1px solid #ffd9c4;
+  border-radius: 12px;
+  padding: 0.6rem 0.9rem;
+}
+
+.summary-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--brand-dark);
+  letter-spacing: 0.03em;
+}
+
+.summary-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.accounts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.account-card {
+  text-align: left;
+  padding: 1.1rem 1.2rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+}
+
+.account-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 24, 40, 0.1);
+}
+
+.account-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.currency-badge {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fff;
+  background: var(--brand);
+  padding: 0.2rem 0.55rem;
+  border-radius: 8px;
+}
+
+.account-balance {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.account-cta {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.empty,
+.loading {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.add-account {
+  padding: 1.25rem 1.4rem;
+}
+
+.add-account h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.15rem;
+}
+
+.add-row {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.add-row select {
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-weight: 600;
+  min-width: 200px;
+}

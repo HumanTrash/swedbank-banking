@@ -1,0 +1,52 @@
+<section class="page-head">
+  <h1>Your accounts</h1>
+  <p class="muted">Select an account to view its balance history and transactions.</p>
+</section>
+
+<div class="summary" *ngIf="(totalsByCurrency$ | async) as totals">
+  <div class="summary-item" *ngFor="let t of totals">
+    <span class="summary-label">{{ t.currency }} total</span>
+    <span class="summary-value">{{ t.balance | currency: t.currency : 'code' : '1.2-2' }}</span>
+  </div>
+</div>
+
+<div class="accounts-grid" *ngIf="(accounts$ | async) as accounts; else loadingTpl">
+  <button
+    type="button"
+    class="account-card card"
+    *ngFor="let account of accounts"
+    (click)="openAccount(account.id)"
+  >
+    <div class="account-top">
+      <span class="currency-badge">{{ account.currency }}</span>
+      <span class="muted">#{{ account.id }}</span>
+    </div>
+    <div class="account-balance">
+      {{ account.balance | currency: account.currency : 'code' : '1.2-2' }}
+    </div>
+    <div class="account-cta muted">View account &rarr;</div>
+  </button>
+
+  <div class="empty card" *ngIf="accounts.length === 0">
+    <p>No accounts yet for this user.</p>
+    <p class="muted">Add one using the form below.</p>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="card loading">Loading accounts...</div>
+</ng-template>
+
+<section class="add-account card">
+  <h2>Open a new account</h2>
+  <p class="muted add-hint">You can hold multiple accounts in the same currency.</p>
+  <div class="add-row">
+    <select [(ngModel)]="newCurrency">
+      <option [ngValue]="null" disabled>Choose a currency</option>
+      <option *ngFor="let c of currencies" [ngValue]="c">{{ c }}</option>
+    </select>
+    <button class="btn btn-primary" [disabled]="!newCurrency" (click)="addAccount()">
+      Open account
+    </button>
+  </div>
+</section>

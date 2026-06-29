@@ -1,0 +1,103 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--brand);
+}
+
+section {
+  margin-bottom: 1.25rem;
+}
+
+.tx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+}
+
+.tx-id {
+  margin-left: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.tx-amount {
+  font-size: 1.7rem;
+  font-weight: 800;
+}
+
+.tx-type[data-type='DEPOSIT'] {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tx-type[data-type='DEBIT'] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tx-type[data-type='EXCHANGE_IN'] {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tx-type[data-type='EXCHANGE_OUT'] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.details {
+  padding: 1.25rem 1.5rem;
+}
+
+.details h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+dl {
+  margin: 0 0 1.25rem;
+  display: grid;
+  gap: 0.1rem;
+}
+
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+dt {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+dd a {
+  color: var(--brand);
+}
+
+.export {
+  margin-top: 0.5rem;
+}
+
+.state {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.state.error {
+  color: var(--negative);
+}

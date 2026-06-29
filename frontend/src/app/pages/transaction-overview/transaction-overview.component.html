@@ -1,0 +1,49 @@
+<a class="back" (click)="goBack()">&larr; Back</a>
+
+<ng-container *ngIf="transaction$ | async as tx; else stateTpl">
+  <section class="tx-head card">
+    <div>
+      <span class="pill tx-type" [attr.data-type]="tx.type">{{ tx.type }}</span>
+      <span class="muted tx-id">Transaction #{{ tx.id }}</span>
+    </div>
+    <div
+      class="tx-amount"
+      [class.amount-positive]="tx.type === 'DEPOSIT' || tx.type === 'EXCHANGE_IN'"
+      [class.amount-negative]="tx.type === 'DEBIT' || tx.type === 'EXCHANGE_OUT'"
+    >
+      {{ tx.type === 'DEPOSIT' || tx.type === 'EXCHANGE_IN' ? '+' : '-'
+      }}{{ tx.amount | currency: tx.currency : 'code' : '1.2-2' }}
+    </div>
+  </section>
+
+  <section class="card details">
+    <h2>Details</h2>
+    <dl>
+      <div><dt>Transaction ID</dt><dd>{{ tx.id }}</dd></div>
+      <div>
+        <dt>Account</dt>
+        <dd><a routerLink="/accounts/{{ tx.accountId }}">#{{ tx.accountId }}</a></dd>
+      </div>
+      <div><dt>Type</dt><dd>{{ tx.type }}</dd></div>
+      <div><dt>Amount</dt><dd>{{ tx.amount | currency: tx.currency : 'code' : '1.2-2' }}</dd></div>
+      <div><dt>Currency</dt><dd>{{ tx.currency }}</dd></div>
+      <div>
+        <dt>Balance after</dt>
+        <dd>{{ tx.balanceAfter | currency: tx.currency : 'code' : '1.2-2' }}</dd>
+      </div>
+      <div><dt>Date &amp; time</dt><dd>{{ tx.occurredAt | date: 'medium' }}</dd></div>
+      <div><dt>Description</dt><dd>{{ tx.description || '-' }}</dd></div>
+      <div *ngIf="tx.relatedAccountId != null">
+        <dt>Related account</dt>
+        <dd><a routerLink="/accounts/{{ tx.relatedAccountId }}">#{{ tx.relatedAccountId }}</a></dd>
+      </div>
+    </dl>
+
+    <button class="btn btn-primary export" (click)="exportPdf()">Export PDF report</button>
+  </section>
+</ng-container>
+
+<ng-template #stateTpl>
+  <div class="card state" *ngIf="loading$ | async">Loading transaction...</div>
+  <div class="card state error" *ngIf="error$ | async as err">{{ err }}</div>
+</ng-template>

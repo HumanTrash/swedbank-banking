@@ -1,0 +1,185 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.back:hover {
+  color: var(--brand);
+}
+
+section {
+  margin-bottom: 1.25rem;
+}
+
+.overview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+}
+
+.currency-badge {
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--brand);
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+}
+
+.account-id {
+  margin-left: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.big-balance {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+.card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.15rem;
+}
+
+.chart-card,
+.actions,
+.history-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.chart-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.action-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.action-block h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.action-block input,
+.action-block select {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.op-error {
+  color: var(--negative);
+  font-weight: 600;
+  margin: 1rem 0 0;
+}
+
+.history-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+
+.tx-row:hover {
+  background: #fafafa;
+}
+
+.tx-main {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.tx-desc {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-type[data-type='DEPOSIT'] {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.tx-type[data-type='DEBIT'] {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.tx-type[data-type='EXCHANGE_IN'] {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.tx-type[data-type='EXCHANGE_OUT'] {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.tx-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.15rem;
+  text-align: right;
+}
+
+.tx-amount {
+  font-weight: 700;
+}
+
+.tx-meta {
+  font-size: 0.78rem;
+}
+
+.sentinel {
+  height: 1px;
+}
+
+.loading-more,
+.list-end {
+  text-align: center;
+  padding: 0.9rem 0 0.2rem;
+  font-size: 0.85rem;
+}

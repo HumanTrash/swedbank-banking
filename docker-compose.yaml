@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16
+    container_name: swedbank-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-banking}
+      POSTGRES_USER: ${POSTGRES_USER:-banking}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-banking}
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-banking} -d ${POSTGRES_DB:-banking}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: swedbank-backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-banking}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-banking}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-banking}
+      EXTERNAL_LOGGING_URL: ${EXTERNAL_LOGGING_URL:-https://httpstat.us/200}
+      EXTERNAL_LOGGING_FAIL_OPEN: ${EXTERNAL_LOGGING_FAIL_OPEN:-true}
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: swedbank-frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+
+volumes:
+  db-data:

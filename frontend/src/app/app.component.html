@@ -1,0 +1,22 @@
+<header class="topbar">
+  <a class="brand" routerLink="/accounts">
+    <span class="brand-mark">S</span>
+    <span class="brand-name">Swedbank <small>Demo Bank</small></span>
+  </a>
+
+  <div class="user-picker" *ngIf="(users$ | async) as users">
+    <label for="userSelect">Signed in as</label>
+    <select
+      id="userSelect"
+      [ngModel]="currentUserId$ | async"
+      (ngModelChange)="onUserChange($event)"
+    >
+      <option *ngFor="let user of users" [ngValue]="user.id">{{ user.name }}</option>
+    </select>
+    <a class="switch-user" routerLink="/">Switch</a>
+  </div>
+</header>
+
+<main class="content">
+  <router-outlet />
+</main>
